@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './Navbar.css'
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home', page: 'home' },
@@ -15,12 +14,12 @@ function BrandLogo({ onSelectHome }) {
   return (
     <a
       href="#home"
-      className="navbar-brand"
+      className="inline-flex shrink-0 items-center gap-[10px] text-[var(--text-primary)] no-underline"
       aria-label="Corporate Home"
       onClick={() => onSelectHome?.('#home')}
     >
       <svg
-        className="navbar-logo-icon"
+        className="block h-[38px] w-[34px]"
         viewBox="0 0 44 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -49,7 +48,7 @@ function BrandLogo({ onSelectHome }) {
           </linearGradient>
         </defs>
       </svg>
-      <span className="navbar-brand-text">
+      <span className="flex flex-col text-[10.5px] font-bold leading-[1.2] tracking-[0.08em] text-[var(--text-primary)] min-[641px]:text-[14px]">
         <span>CORPORATE</span>
       </span>
     </a>
@@ -158,8 +157,8 @@ export default function Navbar({
   }
 
   return (
-    <header className="site-header">
-      <div className="navbar-inner">
+    <header className="relative z-20 w-full bg-[var(--bg-page)] transition-colors duration-[250ms] ease-in-out">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-[12px] px-[16px] py-[10px] min-[641px]:gap-[24px] min-[641px]:px-[24px] min-[641px]:py-[12px] min-[1025px]:flex-nowrap min-[1025px]:px-[48px] min-[1025px]:py-[14px]">
         <BrandLogo
           onSelectHome={(href) => {
             setActiveLink('Home')
@@ -167,14 +166,21 @@ export default function Navbar({
           }}
         />
 
-        <nav className="navbar-pill" aria-label="Primary Navigation">
+        <nav
+          className="order-3 inline-flex w-full items-center justify-center gap-[16px] overflow-x-auto rounded-full border border-[var(--border-nav-pill)] bg-[var(--bg-nav-pill)] px-[18px] py-[8px] min-[1025px]:order-none min-[1025px]:w-auto min-[1025px]:gap-[26px] min-[1025px]:overflow-visible min-[1025px]:px-[28px] min-[1025px]:py-[10px]"
+          aria-label="Primary Navigation"
+        >
           {NAV_LINKS.map((item) => {
             const isActive = currentActive === item.label
             return (
               <a
                 key={item.label}
                 href={item.href}
-                className={`navbar-link${isActive ? ' is-active' : ''}`}
+                className={`whitespace-nowrap text-[13.5px] no-underline transition-colors duration-200 hover:text-[var(--brand-blue)] ${
+                  isActive
+                    ? 'font-semibold text-[var(--brand-blue)]'
+                    : 'font-medium text-[var(--text-nav)]'
+                }`}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleLinkClick(item)}
               >
@@ -184,10 +190,10 @@ export default function Navbar({
           })}
         </nav>
 
-        <div className="navbar-actions">
+        <div className="inline-flex shrink-0 items-center gap-[14px]">
           <button
             type="button"
-            className="theme-toggle-btn"
+            className="inline-flex h-[36px] w-[36px] cursor-pointer items-center justify-center rounded-full border border-[var(--border-subtle)] bg-transparent text-[var(--text-nav)] transition-colors duration-200 hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)]"
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -197,7 +203,7 @@ export default function Navbar({
 
           <a
             href="#contact"
-            className="navbar-cta-btn"
+            className="inline-flex items-center gap-[10px] whitespace-nowrap rounded-[8px] bg-[var(--brand-blue)] px-[12px] py-[8px] text-[12px] font-medium text-white no-underline transition-[background-color,transform] duration-200 hover:bg-[var(--brand-blue-hover)] min-[641px]:px-[20px] min-[641px]:py-[11px] min-[641px]:text-[13.5px]"
             onClick={() => {
               setActiveLink('Contact')
               onNavigate?.('home', '#contact')
@@ -209,7 +215,11 @@ export default function Navbar({
 
           <a
             href="#admin"
-            className={`navbar-admin-btn${activePage === 'admin' ? ' is-active' : ''}`}
+            className={`inline-flex items-center gap-[7px] whitespace-nowrap rounded-[8px] border px-[12px] py-[8px] text-[12px] font-medium no-underline transition-colors duration-200 min-[641px]:px-[16px] min-[641px]:py-[10px] min-[641px]:text-[13.5px] ${
+              activePage === 'admin'
+                ? 'border-[var(--brand-blue)] bg-[rgba(10,88,130,0.08)] text-[var(--brand-blue)]'
+                : 'border-[var(--border-subtle)] bg-transparent text-[var(--text-primary)] hover:border-[var(--brand-blue)] hover:bg-[rgba(10,88,130,0.08)] hover:text-[var(--brand-blue)]'
+            }`}
             onClick={() => onNavigate?.('admin', '#admin')}
           >
             <ShieldLockIcon />

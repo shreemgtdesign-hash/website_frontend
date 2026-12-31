@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import missionEyeImg from '../assets/mission-image.png'
 import visionDartImg from '../assets/vision-image.png'
 import { resolveAssetUrl } from '../services/api'
-import './VisionMissionSection.css'
 
 const DEFAULT_VM = {
   section_title: 'Our Vision & Mission',
@@ -21,7 +20,7 @@ const DEFAULT_VM = {
 function CircuitPattern() {
   return (
     <svg
-      className="vm-circuit-bg"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] w-full text-[var(--circuit-stroke)] [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.85)_35%,#000_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.85)_35%,#000_100%)]"
       viewBox="0 0 1440 420"
       fill="none"
       preserveAspectRatio="xMidYMax slice"
@@ -47,8 +46,7 @@ function CircuitPattern() {
         <path d="M0 245H120L165 200H295" opacity="0.55" />
         <path d="M1140 230H1290L1340 180H1460" opacity="0.55" />
       </g>
-      
-      <g fill="currentColor" className="vm-circuit-nodes">
+      <g fill="currentColor" className="motion-anim animate-[vmCircuitPulse_4s_ease-in-out_infinite_alternate]">
         {/* Circuit pad nodes */}
         <circle cx="320" cy="290" r="4" />
         <circle cx="530" cy="360" r="4" />
@@ -146,43 +144,82 @@ export default function VisionMissionSection({ data }) {
     <section
       ref={sectionRef}
       id="about"
-      className={`vm-section${isVisible ? ' is-in-view' : ''}`}
+      className={`group relative w-full overflow-hidden bg-[linear-gradient(180deg,var(--bg-page)_0%,var(--bg-section-light)_100%)] py-[52px] pb-[64px] min-[769px]:py-[72px] min-[769px]:pb-[88px] ${
+        isVisible ? 'is-in-view' : ''
+      }`}
       aria-labelledby="vm-heading"
     >
       <CircuitPattern />
 
-      <div className="vm-container">
-        <header className="vm-header">
-          <h2 id="vm-heading" className="vm-heading">
+      <div className="relative z-[1] mx-auto max-w-[1320px] px-[20px] min-[769px]:px-[28px] min-[1025px]:px-[48px]">
+        <header className="mb-[36px] flex flex-col items-start justify-between gap-[14px] min-[769px]:mb-[56px] min-[769px]:flex-row min-[769px]:gap-[32px]">
+          <h2
+            id="vm-heading"
+            className="m-0 translate-y-[20px] font-serif text-[clamp(2rem,3.2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] opacity-0 blur-[6px] transition-[opacity,transform,filter] duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-[.is-in-view]:translate-y-0 group-[.is-in-view]:opacity-100 group-[.is-in-view]:blur-none motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-none motion-reduce:transition-none"
+          >
             {content.section_title}
           </h2>
-          <p className="vm-intro">{content.section_subtitle}</p>
+          <p className="m-0 max-w-full translate-y-[20px] text-[15px] leading-[1.55] text-[var(--text-muted)] opacity-0 blur-[6px] transition-[opacity,transform,filter] delay-100 duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-[.is-in-view]:translate-y-0 group-[.is-in-view]:opacity-100 group-[.is-in-view]:blur-none min-[769px]:max-w-[390px] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:blur-none motion-reduce:transition-none">
+            {content.section_subtitle}
+          </p>
         </header>
 
-        <div className="vm-cards">
-          {cards.map((card, index) => (
-            <article
-              key={card.id}
-              className={`vm-row vm-row--${card.variant}`}
-              style={{ '--row-delay': `${index * 180}ms` }}
-            >
-              <div className="vm-banner">
-                <div className="vm-content">
-                  <h3 className="vm-card-title">{card.title}</h3>
-                  <p className="vm-card-text">{card.description}</p>
+        <div className="flex flex-col gap-[36px] min-[769px]:gap-[56px]">
+          {cards.map((card, index) => {
+            const isLeft = card.variant === 'image-left'
+            return (
+              <article
+                key={card.id}
+                className={`group/row relative flex min-h-0 flex-col-reverse items-center gap-[16px] min-[769px]:min-h-[256px] min-[769px]:flex-row min-[769px]:gap-0 ${
+                  isLeft
+                    ? 'w-full min-[1025px]:mr-auto min-[1025px]:w-[93%]'
+                    : 'w-full min-[1025px]:ml-auto min-[1025px]:w-[93%]'
+                }`}
+                style={{ '--row-delay': `${index * 180}ms` }}
+              >
+                <div
+                  className={`relative flex w-full items-center overflow-hidden rounded-[10px] bg-[var(--brand-card)] shadow-[0_14px_34px_rgba(10,47,74,0.14)] opacity-0 transition-[opacity,transform,box-shadow,background-color] duration-[800ms] ease-[cubic-bezier(0.16,1,0.3,1)] [transition-delay:calc(0.15s+var(--row-delay,0ms))] group-[.is-in-view]:translate-x-0 group-[.is-in-view]:translate-y-0 group-[.is-in-view]:scale-100 group-[.is-in-view]:opacity-100 group-[.is-in-view]:group-hover/row:-translate-y-[4px] group-[.is-in-view]:group-hover/row:shadow-[0_22px_44px_rgba(10,47,74,0.24)] group-[.is-in-view]:group-hover/row:[transition-delay:0ms] motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none ${
+                    isLeft
+                      ? 'm-0 min-h-0 translate-y-[24px] scale-[0.98] justify-start px-[24px] py-[28px] text-left min-[769px]:ml-[96px] min-[769px]:min-h-[204px] min-[769px]:translate-x-[48px] min-[769px]:translate-y-0 min-[769px]:scale-[0.97] min-[769px]:justify-end min-[769px]:py-[28px] min-[769px]:pr-[32px] min-[769px]:pl-[150px] min-[769px]:text-right min-[1025px]:ml-[130px] min-[1025px]:px-[52px] min-[1025px]:py-[36px] min-[1025px]:pl-[185px]'
+                      : 'm-0 min-h-0 translate-y-[24px] scale-[0.98] justify-start px-[24px] py-[28px] text-left min-[769px]:mr-[96px] min-[769px]:min-h-[204px] min-[769px]:-translate-x-[48px] min-[769px]:translate-y-0 min-[769px]:scale-[0.97] min-[769px]:justify-start min-[769px]:py-[28px] min-[769px]:pl-[32px] min-[769px]:pr-[150px] min-[769px]:text-left min-[1025px]:mr-[130px] min-[1025px]:px-[52px] min-[1025px]:py-[36px] min-[1025px]:pr-[185px]'
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="motion-anim pointer-events-none absolute inset-0 -translate-x-[120%] bg-[linear-gradient(115deg,transparent_20%,rgba(255,255,255,0.12)_45%,rgba(56,189,248,0.12)_52%,transparent_72%)] group-[.is-in-view]:vm-sheen-anim"
+                  />
+                  <div className="relative z-[1] max-w-[510px]">
+                    <h3 className="m-0 mb-[12px] font-serif text-[clamp(1.75rem,2.5vw,2.25rem)] font-semibold leading-[1.2] text-white">
+                      {card.title}
+                    </h3>
+                    <p className="m-0 text-[15px] leading-[1.6] text-[rgba(241,247,252,0.92)]">
+                      {card.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="vm-media">
-                <img
-                  src={card.image}
-                  alt={card.imageAlt}
-                  className="vm-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </article>
-          ))}
+
+                <div
+                  className={`pointer-events-none static z-[2] h-[200px] w-[200px] translate-y-[20px] scale-[0.92] opacity-0 transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] [transition-delay:calc(0.25s+var(--row-delay,0ms))] group-[.is-in-view]:translate-y-0 group-[.is-in-view]:scale-100 group-[.is-in-view]:opacity-100 min-[769px]:absolute min-[769px]:top-1/2 min-[769px]:h-[228px] min-[769px]:w-[228px] min-[769px]:group-[.is-in-view]:translate-x-0 min-[769px]:group-[.is-in-view]:-translate-y-1/2 min-[1025px]:h-[288px] min-[1025px]:w-[288px] motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:scale-100 motion-reduce:opacity-100 motion-reduce:transition-none min-[769px]:motion-reduce:-translate-y-1/2 ${
+                    isLeft
+                      ? 'min-[769px]:left-0 min-[769px]:-translate-x-[32px] min-[769px]:-translate-y-1/2 min-[769px]:scale-[0.9]'
+                      : 'min-[769px]:right-0 min-[769px]:translate-x-[32px] min-[769px]:-translate-y-1/2 min-[769px]:scale-[0.9]'
+                  }`}
+                >
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    className={`motion-anim block h-full w-full object-contain drop-shadow-[0_16px_28px_rgba(8,25,44,0.28)] transition-[transform,filter] duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/row:-translate-y-[6px] group-hover/row:scale-[1.04] group-hover/row:drop-shadow-[0_24px_36px_rgba(8,25,44,0.38)] group-hover/row:[animation-play-state:paused] motion-reduce:transition-none ${
+                      isLeft
+                        ? 'group-[.is-in-view]:animate-[vmFloat_5.5s_ease-in-out_1.1s_infinite]'
+                        : 'group-[.is-in-view]:animate-[vmFloat_5.5s_ease-in-out_-1.8s_infinite]'
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -8,7 +8,6 @@ import forestreetImg from '../assets/brand6.jpg'
 import infytelImg from '../assets/brand7.png'
 import purpleAustynImg from '../assets/brand8.png'
 import { resolveAssetUrl } from '../services/api'
-import './PartnersPage.css'
 
 const PARTNERS = [
   {
@@ -98,7 +97,7 @@ const PARTICLES = [
 function PartnersCircuitBackdrop() {
   return (
     <svg
-      className="partners-circuit-backdrop"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full text-[rgba(125,211,252,0.18)]"
       viewBox="0 0 1440 820"
       fill="none"
       preserveAspectRatio="xMidYMid slice"
@@ -128,7 +127,7 @@ function PartnersCircuitBackdrop() {
         stroke="url(#partnerTraceGlow)"
         strokeWidth="2"
         strokeLinecap="round"
-        className="partners-circuit-flow"
+        className="motion-anim [stroke-dasharray:120_340] animate-[partnerCircuitFlow_9s_linear_infinite]"
       >
         <path d="M-20 130H150L210 190H340" />
         <path d="M1460 140H1280L1215 205H1090" />
@@ -136,7 +135,10 @@ function PartnersCircuitBackdrop() {
         <path d="M750 720H940L1000 660H1195L1255 720H1460" />
       </g>
 
-      <g fill="currentColor" className="partners-circuit-nodes">
+      <g
+        fill="currentColor"
+        className="motion-anim animate-[partnerCircuitPulse_3.6s_ease-in-out_infinite_alternate]"
+      >
         <circle cx="340" cy="190" r="4" />
         <circle cx="310" cy="125" r="3.5" />
         <circle cx="155" cy="460" r="4" />
@@ -267,29 +269,65 @@ export default function PartnersPage({ trustedBrands }) {
     'Collaborating with forward-thinking enterprises, academic institutions, and innovators to deliver transformative solutions and shape a smarter future.'
 
   return (
-    <section className="partners-page" aria-labelledby="partners-heading">
-      {/* Layered architectural tech backgrounds */}
-      <div className="partners-tech-grid" aria-hidden="true" />
-      <div className="partners-ambient-glow partners-ambient-glow--left" aria-hidden="true" />
-      <div className="partners-ambient-glow partners-ambient-glow--right" aria-hidden="true" />
-      <div className="partners-ambient-glow partners-ambient-glow--center" aria-hidden="true" />
-      <div className="partners-orbit-ring partners-orbit-ring--outer" aria-hidden="true" />
-      <div className="partners-orbit-ring partners-orbit-ring--inner" aria-hidden="true" />
+    <section
+      className="relative min-h-[calc(100vh-76px)] w-full overflow-hidden bg-[radial-gradient(circle_at_14%_12%,rgba(56,189,248,0.18),transparent_44%),radial-gradient(circle_at_86%_84%,rgba(14,165,233,0.2),transparent_46%),linear-gradient(155deg,#041526_0%,#082947_52%,#0b3d66_100%)] py-[44px] pb-[64px] dark:bg-[radial-gradient(circle_at_14%_12%,rgba(56,189,248,0.14),transparent_44%),radial-gradient(circle_at_86%_84%,rgba(14,165,233,0.16),transparent_46%),linear-gradient(155deg,#020c18_0%,#051d34_52%,#082e4f_100%)] min-[641px]:py-[68px] min-[641px]:pb-[96px]"
+      aria-labelledby="partners-heading"
+    >
+      {/* Architectural dot/line tech grid fading toward edges */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 [background-image:linear-gradient(to_right,rgba(125,211,252,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(125,211,252,0.08)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_82%_74%_at_50%_46%,#000_30%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_82%_74%_at_50%_46%,#000_30%,transparent_100%)]"
+        aria-hidden="true"
+      />
+
+      {/* Soft drifting aurora glow blobs */}
+      <div
+        className="motion-anim pointer-events-none absolute -top-[120px] -left-[130px] z-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.42),transparent_70%)] opacity-[0.48] blur-[95px] animate-[partnerGlowFloat_12s_ease-in-out_infinite_alternate]"
+        aria-hidden="true"
+      />
+      <div
+        className="motion-anim pointer-events-none absolute -bottom-[140px] -right-[120px] z-0 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.36),transparent_70%)] opacity-[0.45] blur-[95px] animate-[partnerGlowFloat_14s_ease-in-out_-4s_infinite_alternate]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-[42%] left-1/2 z-0 h-[360px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.32),transparent_72%)] opacity-[0.32] blur-[95px]"
+        aria-hidden="true"
+      />
+
+      {/* Decorative orbital rings behind header & grid */}
+      <div
+        className="motion-anim pointer-events-none absolute -top-[210px] left-1/2 z-0 h-[820px] w-[820px] -translate-x-1/2 rounded-full border border-dashed border-[rgba(125,211,252,0.2)] animate-[partnerOrbitSpin_60s_linear_infinite]"
+        aria-hidden="true"
+      />
+      <div
+        className="motion-anim pointer-events-none absolute -top-[130px] left-1/2 z-0 h-[580px] w-[580px] -translate-x-1/2 rounded-full border border-dashed border-[rgba(56,189,248,0.26)] animate-[partnerOrbitSpin_44s_linear_infinite_reverse]"
+        aria-hidden="true"
+      />
+
       <PartnersCircuitBackdrop />
 
-      <div className="partners-container">
-        <header className="partners-header">
-          <div className="partners-eyebrow">
-            <span className="partners-eyebrow-dot" aria-hidden="true" />
+      <div className="relative z-[1] mx-auto max-w-[1320px] px-[18px] min-[641px]:px-[24px] min-[1025px]:px-[36px]">
+        <header className="mx-auto mb-[36px] max-w-[680px] text-center min-[641px]:mb-[54px]">
+          <div className="mb-[18px] inline-flex items-center gap-[8px] rounded-full border border-[rgba(56,189,248,0.35)] bg-[rgba(14,165,233,0.14)] px-[14px] py-[6px] text-[12px] font-semibold uppercase tracking-[0.08em] text-[#7dd3fc] shadow-[0_4px_18px_rgba(4,21,38,0.25)]">
+            <span
+              className="motion-anim h-[7px] w-[7px] rounded-full bg-[#38bdf8] shadow-[0_0_0_0_rgba(56,189,248,0.7)] animate-[partnerPulseDot_2.2s_ease-out_infinite]"
+              aria-hidden="true"
+            />
             <span>Trusted Ecosystem</span>
           </div>
-          <h1 id="partners-heading" className="partners-heading">
+          <h1
+            id="partners-heading"
+            className="m-0 mb-[14px] font-serif text-[clamp(2.1rem,3.6vw,3rem)] font-bold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-[0_4px_20px_rgba(2,12,24,0.35)]"
+          >
             {pageHeading}
           </h1>
-          <p className="partners-subtitle">{pageSubtitle}</p>
+          <p className="m-0 text-[15.5px] leading-[1.6] text-slate-200/[0.86]">{pageSubtitle}</p>
         </header>
 
-        <div className="partners-grid" role="list" aria-label="Partner companies">
+        <div
+          className="grid grid-cols-1 gap-[18px] min-[641px]:grid-cols-2 min-[641px]:gap-[20px] min-[1025px]:grid-cols-4"
+          role="list"
+          aria-label="Partner companies"
+        >
           {currentArrangement.map((partnerIdx, slotIndex) => {
             const currentPartner = partnersList[partnerIdx]
             const previousPartner =
@@ -299,28 +337,28 @@ export default function PartnersPage({ trustedBrands }) {
             return (
               <article
                 key={slotIndex}
-                className="partner-card"
+                className="group/card relative rounded-[18px] bg-[linear-gradient(145deg,rgba(125,211,252,0.32),rgba(14,165,233,0.16))] p-px shadow-[0_16px_36px_rgba(2,12,24,0.35)] transition-[transform,box-shadow,background] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-[6px] hover:bg-[linear-gradient(145deg,rgba(125,211,252,0.85),rgba(14,165,233,0.55))] hover:shadow-[0_24px_52px_rgba(2,12,24,0.5),0_0_30px_rgba(56,189,248,0.24)] motion-reduce:transition-none"
                 role="listitem"
                 style={{ '--wave-delay': waveDelay }}
               >
-                <div className="partner-card-inner">
+                <div className="relative h-[280px] overflow-hidden rounded-[17px] bg-[rgba(7,29,52,0.82)] p-[16px] backdrop-blur-[14px] dark:bg-[rgba(5,21,39,0.86)] min-[641px]:h-[292px]">
                   {/* Luminous scan beam & dissolve particles during transitions */}
                   {previousPartner && (
                     <>
                       <span
                         key={`beam-${currentIdx}-${slotIndex}`}
-                        className="partner-render-beam"
+                        className="motion-anim pointer-events-none absolute inset-0 z-[4] -translate-x-[130%] bg-[linear-gradient(105deg,transparent_18%,rgba(56,189,248,0.16)_38%,rgba(255,255,255,0.62)_50%,rgba(14,165,233,0.2)_62%,transparent_82%)] animate-[partnerRenderBeam_0.95s_cubic-bezier(0.22,1,0.36,1)_calc(var(--wave-delay,0ms)+80ms)_both]"
                         aria-hidden="true"
                       />
                       <div
                         key={`particles-${currentIdx}-${slotIndex}`}
-                        className="partner-particles"
+                        className="pointer-events-none absolute inset-0 z-[5]"
                         aria-hidden="true"
                       >
                         {PARTICLES.map((particle) => (
                           <span
                             key={particle.id}
-                            className="partner-particle"
+                            className="motion-anim absolute h-[6px] w-[6px] rounded-full bg-[radial-gradient(circle,#38bdf8_0%,#0a5882_100%)] opacity-0 shadow-[0_0_10px_rgba(56,189,248,0.85)] animate-[partnerParticleDrift_0.9s_cubic-bezier(0.16,1,0.3,1)_calc(var(--wave-delay,0ms)+var(--p-delay,0ms))_both]"
                             style={{
                               left: particle.x,
                               top: particle.y,
@@ -338,21 +376,25 @@ export default function PartnersPage({ trustedBrands }) {
                   {previousPartner && (
                     <div
                       key={`out-${currentIdx}-${previousPartner.id}`}
-                      className="partner-slot partner-slot--out"
+                      className="motion-anim pointer-events-none absolute inset-[16px] flex flex-col items-center justify-between gap-[12px] will-change-[transform,opacity,filter] animate-[partnerDissolveOut_0.68s_cubic-bezier(0.4,0,0.2,1)_var(--wave-delay,0ms)_both]"
                       aria-hidden="true"
                     >
-                      <div className="partner-logo-stage">
+                      <div className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden rounded-[12px] border border-slate-200/90 bg-white px-[8px] py-[6px] shadow-[0_6px_18px_rgba(2,12,24,0.18)] transition-[border-color,box-shadow] duration-300 group-hover/card:border-[rgba(56,189,248,0.55)] group-hover/card:shadow-[inset_0_0_18px_rgba(14,165,233,0.08),0_8px_22px_rgba(2,12,24,0.28)]">
                         <img
                           src={previousPartner.image}
                           alt=""
-                          className="partner-logo-img"
+                          className="block h-full max-h-full w-full max-w-full scale-[var(--logo-scale,1.18)] object-contain transition-transform duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[calc(var(--logo-scale,1.18)+0.08)] motion-reduce:transition-none"
                           style={{ '--logo-scale': previousPartner.scale }}
                           decoding="async"
                         />
                       </div>
-                      <div className="partner-meta">
-                        <h2 className="partner-name">{previousPartner.name}</h2>
-                        <span className="partner-sector">{previousPartner.sector}</span>
+                      <div className="w-full pt-[2px] text-center">
+                        <h2 className="m-0 mb-[3px] font-sans text-[14.5px] font-bold leading-[1.25] tracking-[-0.01em] text-slate-50">
+                          {previousPartner.name}
+                        </h2>
+                        <span className="block text-[12.5px] font-medium text-blue-300">
+                          {previousPartner.sector}
+                        </span>
                       </div>
                     </div>
                   )}
@@ -360,22 +402,28 @@ export default function PartnersPage({ trustedBrands }) {
                   {/* Incoming materializing logo + label */}
                   <div
                     key={`in-${currentIdx}-${currentPartner.id}`}
-                    className={`partner-slot ${
-                      previousPartner ? 'partner-slot--in' : 'partner-slot--initial'
+                    className={`motion-anim absolute inset-[16px] flex flex-col items-center justify-between gap-[12px] will-change-[transform,opacity,filter] ${
+                      previousPartner
+                        ? 'animate-[partnerMaterializeIn_0.84s_cubic-bezier(0.16,1,0.3,1)_calc(var(--wave-delay,0ms)+210ms)_both]'
+                        : 'animate-[partnerMaterializeIn_0.78s_cubic-bezier(0.16,1,0.3,1)_var(--wave-delay,0ms)_both]'
                     }`}
                   >
-                    <div className="partner-logo-stage">
+                    <div className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden rounded-[12px] border border-slate-200/90 bg-white px-[8px] py-[6px] shadow-[0_6px_18px_rgba(2,12,24,0.18)] transition-[border-color,box-shadow] duration-300 group-hover/card:border-[rgba(56,189,248,0.55)] group-hover/card:shadow-[inset_0_0_18px_rgba(14,165,233,0.08),0_8px_22px_rgba(2,12,24,0.28)]">
                       <img
                         src={currentPartner.image}
                         alt={currentPartner.name}
-                        className="partner-logo-img"
+                        className="block h-full max-h-full w-full max-w-full scale-[var(--logo-scale,1.18)] object-contain transition-transform duration-[450ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-[calc(var(--logo-scale,1.18)+0.08)] motion-reduce:transition-none"
                         style={{ '--logo-scale': currentPartner.scale }}
                         decoding="async"
                       />
                     </div>
-                    <div className="partner-meta">
-                      <h2 className="partner-name">{currentPartner.name}</h2>
-                      <span className="partner-sector">{currentPartner.sector}</span>
+                    <div className="w-full pt-[2px] text-center">
+                      <h2 className="m-0 mb-[3px] font-sans text-[14.5px] font-bold leading-[1.25] tracking-[-0.01em] text-slate-50">
+                        {currentPartner.name}
+                      </h2>
+                      <span className="block text-[12.5px] font-medium text-blue-300">
+                        {currentPartner.sector}
+                      </span>
                     </div>
                   </div>
                 </div>

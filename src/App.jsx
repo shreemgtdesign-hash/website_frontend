@@ -6,7 +6,6 @@ import Navbar from './components/Navbar'
 import PartnersPage from './components/PartnersPage'
 import VisionMissionSection from './components/VisionMissionSection'
 import { clearStoredToken, fetchHomeSections, getStoredToken } from './services/api'
-import './App.css'
 
 function getPageFromHash() {
   const { hash } = window.location
@@ -101,7 +100,7 @@ function App() {
   }, [handleNavigate])
 
   return (
-    <div className="app-shell">
+    <div className="min-h-screen w-full bg-[var(--bg-page)]">
       <Navbar
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}

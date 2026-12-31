@@ -1,27 +1,10 @@
 const TOKEN_STORAGE_KEY = 'mgt_admin_token'
-const BASE_URL_STORAGE_KEY = 'mgt_api_base_url'
-const DEFAULT_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'https://mgt-backend-uxfu.onrender.com/api'
+).replace(/\/+$/, '')
 
 export function getApiBaseUrl() {
-  try {
-    const saved = window.localStorage.getItem(BASE_URL_STORAGE_KEY)
-    return (saved || DEFAULT_BASE_URL).replace(/\/+$/, '')
-  } catch {
-    return DEFAULT_BASE_URL.replace(/\/+$/, '')
-  }
-}
-
-export function setApiBaseUrl(url) {
-  try {
-    const cleaned = url.trim().replace(/\/+$/, '')
-    if (cleaned) {
-      window.localStorage.setItem(BASE_URL_STORAGE_KEY, cleaned)
-    } else {
-      window.localStorage.removeItem(BASE_URL_STORAGE_KEY)
-    }
-  } catch {
-    // Ignore storage failures
-  }
+  return API_BASE_URL
 }
 
 export function getStoredToken() {
@@ -53,13 +36,16 @@ export function resolveAssetUrl(assetPath) {
   if (/^https?:\/\//i.test(assetPath) || assetPath.startsWith('data:')) {
     return assetPath
   }
-  const base = getApiBaseUrl()
-  const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`
-  return `${base}${normalized}`
+  try {
+    return new URL(assetPath, `${API_BASE_URL}/`).href
+  } catch {
+    const normalized = assetPath.startsWith('/') ? assetPath : `/${assetPath}`
+    return `${API_BASE_URL}${normalized}`
+  }
 }
 
 async function apiRequest(path, { method = 'GET', body, token } = {}) {
-  const url = `${getApiBaseUrl()}${path}`
+  const url = `${API_BASE_URL}${path}`
   const headers = {}
 
   if (body !== undefined) {
@@ -78,7 +64,7 @@ async function apiRequest(path, { method = 'GET', body, token } = {}) {
     })
   } catch {
     const networkError = new Error(
-      `Unable to reach server at ${getApiBaseUrl()}. Check that the backend is running.`
+      'Unable to reach the server right now. Please try again in a moment.'
     )
     networkError.isNetworkError = true
     throw networkError

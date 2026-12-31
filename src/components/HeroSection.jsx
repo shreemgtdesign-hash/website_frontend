@@ -4,7 +4,6 @@ import heroSlide2 from '../assets/mgt-bg-Hero2.png'
 import heroSlide3 from '../assets/mgt-bg-Hero3.png'
 import heroSlide4 from '../assets/mgt-bg-Hero4.png'
 import { resolveAssetUrl } from '../services/api'
-import './HeroSection.css'
 
 const SLIDE_INTERVAL_MS = 5000
 
@@ -124,38 +123,59 @@ export default function HeroSection({ slidesData }) {
   return (
     <section
       id="home"
-      className="hero-section"
+      className="relative w-full overflow-hidden bg-[#0b2239]"
       aria-roledescription="carousel"
       aria-label="Hero showcase"
     >
-      <div className="hero-slides-stage">
+      {/* Matches the native 5760x2536 aspect ratio of mgt-bg-Hero*.png so slide artwork never crops */}
+      <div className="relative aspect-[5760/2536] w-full">
         {slides.map((slide, index) => {
           const isActive = index === safeIndex
           return (
             <div
               key={slide.id}
-              className={`hero-slide${isActive ? ' is-active' : ''}`}
+              className={`pointer-events-none absolute inset-0 transition-opacity duration-[850ms] ease-in-out motion-reduce:duration-150 motion-reduce:ease-linear ${
+                isActive ? 'z-[1] opacity-100' : 'z-0 opacity-0'
+              }`}
               aria-hidden={!isActive}
             >
               <img
                 src={slide.image}
                 alt={`${slide.eyebrow} ${slide.title} — ${slide.subtitle}`.trim()}
-                className="hero-slide-image"
+                className="block h-full w-full select-none object-cover [-webkit-user-drag:none]"
                 loading={index === 0 ? 'eager' : 'lazy'}
                 decoding="async"
               />
 
               {!slide.hasBakedArtwork && (
-                <div className="hero-dynamic-overlay">
-                  {slide.eyebrow && <p className="hero-dynamic-eyebrow">{slide.eyebrow}</p>}
-                  {slide.title && <h1 className="hero-dynamic-title">{slide.title}</h1>}
-                  {slide.subtitle && <p className="hero-dynamic-subtitle">{slide.subtitle}</p>}
-                  <div className="hero-dynamic-actions">
-                    <a href={slide.primary_btn_link} className="hero-btn hero-btn--primary">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[linear-gradient(180deg,rgba(6,24,44,0.55)_0%,rgba(6,24,44,0.72)_100%)] px-[32px] py-[24px] text-center text-white">
+                  {slide.eyebrow && (
+                    <p className="m-0 mb-[8px] font-serif text-[clamp(1.1rem,2.2vw,2.1rem)] font-semibold uppercase tracking-[0.04em]">
+                      {slide.eyebrow}
+                    </p>
+                  )}
+                  {slide.title && (
+                    <h1 className="m-0 mb-[14px] font-serif text-[clamp(1.8rem,4vw,3.6rem)] font-bold uppercase leading-[1.08]">
+                      {slide.title}
+                    </h1>
+                  )}
+                  {slide.subtitle && (
+                    <p className="m-0 mb-[24px] max-w-[680px] text-[clamp(0.85rem,1.25vw,1.12rem)] leading-[1.5] text-slate-100/92">
+                      {slide.subtitle}
+                    </p>
+                  )}
+                  <div className="inline-flex flex-wrap items-center justify-center gap-[14px]">
+                    <a
+                      href={slide.primary_btn_link}
+                      className="inline-flex items-center gap-[8px] rounded-[8px] bg-[#0a5882] px-[22px] py-[11px] text-[14px] font-medium text-white no-underline transition-colors duration-200 hover:bg-[#08476a]"
+                    >
                       <span>{slide.primary_btn_text}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
-                    <a href={slide.secondary_btn_link} className="hero-btn hero-btn--secondary">
+                    <a
+                      href={slide.secondary_btn_link}
+                      className="inline-flex items-center gap-[8px] rounded-[8px] border border-white/72 bg-slate-900/25 px-[22px] py-[11px] text-[14px] font-medium text-white no-underline transition-colors duration-200 hover:bg-white/14"
+                    >
                       <span>{slide.secondary_btn_text}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
@@ -175,15 +195,15 @@ export default function HeroSection({ slidesData }) {
               <p>{currentSlide.subtitle}</p>
             </div>
 
-            <div className="hero-cta-hotspots">
+            <div className="pointer-events-none absolute inset-0 z-[5]">
               <a
                 href={currentSlide.primary_btn_link}
-                className="hero-hotspot hero-hotspot-primary"
+                className="pointer-events-auto absolute top-[71.8%] left-[36.6%] h-[7.8%] w-[12.9%] cursor-pointer rounded-[8px] transition-[background-color,box-shadow] duration-200 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38bdf8]"
                 aria-label={currentSlide.primary_btn_text}
               />
               <a
                 href={currentSlide.secondary_btn_link}
-                className="hero-hotspot hero-hotspot-secondary"
+                className="pointer-events-auto absolute top-[71.8%] left-[50.6%] h-[7.8%] w-[12.6%] cursor-pointer rounded-[8px] transition-[background-color,box-shadow] duration-200 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38bdf8]"
                 aria-label={currentSlide.secondary_btn_text}
               />
             </div>
